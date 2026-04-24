@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>לא אכלתי כתיתה</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f5f5f5;
+}
+.container {
+    margin-top: 100px;
+}
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+let score = 0;
+
+function question1() {
+    document.getElementById("app").innerHTML = `
+        <h2>שלום! האם אכלת כתיתה בלאונג׳?</h2>
+        <button onclick="q1Answer(false)">לא</button>
+        <button onclick="q1Answer(true)">כן</button>
+    `;
+}
+
+function q1Answer(answer) {
+    if (!answer) {
+        score += 2;
+        alert("כל הכבוד, יא קינג! הקשה מאחוריך");
+    } else {
+        alert("יא שמן מסריח מה נסגר איתך!");
+    }
+    question2();
+}
+
+function question2() {
+    document.getElementById("app").innerHTML = `
+        <h2>האם אכלת סוכר או קמח לבן?</h2>
+        <button onclick="q2Answer(false)">לא</button>
+        <button onclick="q2Answer(true)">כן</button>
+    `;
+}
+
+function q2Answer(answer) {
+    if (!answer) {
+        score += 1;
+        alert("אתה אלוף");
+    } else {
+        alert("נו, מה זה? אי אפשר לסמוך עליך");
+    }
+    result();
+}
+
+function result() {
+    let message = "";
+
+    if (score === 3) {
+        message = "כל הכבוד, ניצחת 🥇";
+    } else if (score === 2 || score === 1) {
+        message = "גרוע מאוד, קח את עצמך בידיים";
+    } else {
+        message = "עלוב ביותר";
+    }
+
+    document.getElementById("app").innerHTML = `
+        <h1>ציון הלאונג׳ שלך</h1>
+        <h2>${score} נקודות</h2>
+        <p>${message}</p>
+        <button onclick="restart()">נסה שוב</button>
+    `;
+}
+
+function restart() {
+    score = 0;
+    question1();
+}
+
+question1();
+</script>
+
+</body>
+</html>
